@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linda G. Trader · Estrategia de Contenido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0A;
+    --dark: #111111;
+    --card: #1A1A1A;
+    --card2: #222222;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --green: #4AE54A;
+    --green-dim: rgba(74,229,74,0.12);
+    --green-glow: rgba(74,229,74,0.06);
+    --text: #FFFFFF;
+    --muted: rgba(255,255,255,0.5);
+    --subtle: rgba(255,255,255,0.25);
+    --bebas: 'Bebas Neue', sans-serif;
+    --dm: 'DM Sans', sans-serif;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--dm);
+    overflow: hidden;
+  }
+
+  /* ─── SLIDES ─── */
+  .deck {
+    width: 100vw; height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 64px 80px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(24px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+
+  .slide.exit {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed;
+    bottom: 36px;
+    right: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 100;
+  }
+
+  .nav-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border2);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover { border-color: var(--green); color: var(--green); }
+
+  .nav-counter {
+    font-family: var(--dm);
+    font-size: 12px;
+    color: var(--subtle);
+    letter-spacing: 0.08em;
+    min-width: 44px;
+    text-align: center;
+  }
+
+  /* ─── PROGRESS ─── */
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--green);
+    transition: width 0.4s ease;
+    z-index: 200;
+  }
+
+  /* ─── SLIDE INDEX ─── */
+  .slide-index {
+    position: fixed;
+    top: 32px;
+    right: 48px;
+    font-family: var(--dm);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--subtle);
+    text-transform: uppercase;
+    z-index: 100;
+  }
+
+  /* ─── LOGO ─── */
+  .logo-fixed {
+    position: fixed;
+    top: 32px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+  }
+
+  .logo-mark {
+    width: 28px; height: 28px;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--bebas);
+    font-size: 16px;
+    color: var(--black);
+    letter-spacing: 0;
+  }
+
+  .logo-text {
+    font-family: var(--bebas);
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  .headline {
+    font-family: var(--bebas);
+    font-size: clamp(52px, 7vw, 96px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .headline .accent { color: var(--green); }
+
+  .headline-sm {
+    font-family: var(--bebas);
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .body-text {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 580px;
+  }
+
+  .body-text strong { color: var(--text); font-weight: 500; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+  }
+
+  .card-green {
+    background: var(--green-dim);
+    border: 1px solid rgba(74,229,74,0.2);
+    border-radius: 4px;
+    padding: 20px 24px;
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .card-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .card-body strong { color: var(--text); font-weight: 500; }
+
+  /* ─── PILLS ─── */
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    margin: 3px 3px 3px 0;
+  }
+
+  .pill-green {
+    background: var(--green-dim);
+    border-color: rgba(74,229,74,0.25);
+    color: var(--green);
+  }
+
+  .pill-dark {
+    background: var(--card2);
+    border-color: var(--border);
+    color: var(--subtle);
+  }
+
+  /* ─── GRIDS ─── */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 40px; height: 1px;
+    background: var(--border2);
+    margin: 20px 0;
+  }
+
+  /* ─── STEP ─── */
+  .step-num {
+    font-family: var(--bebas);
+    font-size: 48px;
+    line-height: 1;
+    color: rgba(74,229,74,0.2);
+    margin-bottom: 6px;
+  }
+
+  .step-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  /* ─── CLUSTER ─── */
+  .cluster-wrap {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .cluster-head {
+    background: var(--card2);
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cluster-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cluster-cell {
+    padding: 12px 16px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .cluster-cell:nth-child(2n) { border-right: none; }
+  .cluster-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+  .cluster-cell-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 5px;
+  }
+
+  /* ─── AUDIENCE ─── */
+  .aud-table { width: 100%; }
+  .aud-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .aud-row:last-child { border-bottom: none; }
+  .aud-key { color: var(--subtle); font-weight: 500; letter-spacing: 0.04em; padding-top: 1px; }
+  .aud-val { color: var(--muted); line-height: 1.5; }
+  .aud-val strong { color: var(--text); font-weight: 500; }
+
+  /* ─── HOOKS ─── */
+  .hook-template {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--subtle);
+    margin-bottom: 5px;
+    padding: 7px 10px;
+    border-left: 2px solid var(--border2);
+    line-height: 1.5;
+  }
+  .hook-example {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 7px 10px;
+    border-left: 2px solid var(--green);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .hook-example strong { color: var(--text); }
+
+  /* ─── CALENDAR ─── */
+  .cal-head {
+    display: grid;
+    grid-template-columns: 80px 90px 1fr 80px;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--card2);
+    border-radius: 3px 3px 0 0;
+    border: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  .cal-row {
+    display: grid;
+    grid-template-columns: 80px 90px 1fr 80px;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-top: none;
+    font-size: 12px;
+    align-items: center;
+    transition: background 0.15s;
+  }
+  .cal-row:hover { background: var(--card2); }
+  .cal-day { font-weight: 500; color: var(--text); }
+  .cal-plat { color: var(--green); font-size: 11px; font-weight: 500; }
+  .cal-tema { color: var(--muted); line-height: 1.4; }
+  .cal-format { color: var(--subtle); font-size: 11px; }
+
+  /* ─── FUNNEL ─── */
+  .funnel-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    margin-bottom: 8px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .funnel-item:hover { border-color: var(--border2); }
+  .funnel-num {
+    font-family: var(--bebas);
+    font-size: 28px;
+    color: rgba(74,229,74,0.25);
+    line-height: 1;
+    width: 28px;
+    flex-shrink: 0;
+  }
+  .funnel-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .funnel-desc { font-size: 11px; color: var(--subtle); margin-top: 1px; }
+  .funnel-price {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* ─── TONE ─── */
+  .tone-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    margin: 4px 4px 4px 0;
+    color: var(--muted);
+  }
+  .tone-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* ─── COVER DECOR ─── */
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,229,74,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,229,74,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .cover-glow {
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(74,229,74,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(74,229,74,0.08), transparent);
+    pointer-events: none;
+  }
+
+  /* ─── TAG BADGES ─── */
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: var(--green-dim);
+    border: 1px solid rgba(74,229,74,0.2);
+    color: var(--green);
+  }
+
+  /* ─── SECTION DIVIDERS ─── */
+  .col-divider {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+    margin: 0 28px;
+  }
+
+  /* ─── SCROLL HINT ─── */
+  .hint {
+    position: fixed;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+
+  /* ─── STAGGER CHILDREN ─── */
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s, transform 0.35s;
+  }
+
+  .slide.active .stagger > *:nth-child(1) { opacity:1; transform:none; transition-delay: 0.05s; }
+  .slide.active .stagger > *:nth-child(2) { opacity:1; transform:none; transition-delay: 0.12s; }
+  .slide.active .stagger > *:nth-child(3) { opacity:1; transform:none; transition-delay: 0.19s; }
+  .slide.active .stagger > *:nth-child(4) { opacity:1; transform:none; transition-delay: 0.26s; }
+  .slide.active .stagger > *:nth-child(5) { opacity:1; transform:none; transition-delay: 0.33s; }
+  .slide.active .stagger > *:nth-child(6) { opacity:1; transform:none; transition-delay: 0.40s; }
+  .slide.active .stagger > *:nth-child(7) { opacity:1; transform:none; transition-delay: 0.47s; }
+  .slide.active .stagger > *:nth-child(8) { opacity:1; transform:none; transition-delay: 0.54s; }
+
+  /* ─── MISC ─── */
+  .w100 { width: 100%; }
+  .mt8 { margin-top: 8px; }
+  .mt12 { margin-top: 12px; }
+  .mt16 { margin-top: 16px; }
+  .mt20 { margin-top: 20px; }
+  .mt24 { margin-top: 24px; }
+  .flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .gap8 { gap: 8px; }
+  .gap12 { gap: 12px; }
+  .gap16 { gap: 16px; }
+  .gap24 { gap: 24px; }
+  .items-start { align-items: flex-start; }
+
+  .slide-wide { max-width: 1000px; width: 100%; }
+  .slide-content { max-width: 960px; width: 100%; }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="logo-fixed">
+  <div class="logo-mark">G</div>
+  <span class="logo-text">GRONE</span>
+</div>
+
+<div class="slide-index" id="slideIndex">01 / 08</div>
+
+<div class="deck" id="deck">
+
+  <!-- ─── SLIDE 1 COVER ─── -->
+  <div class="slide active" id="s0">
+    <div class="cover-grid"></div>
+    <div class="cover-glow"></div>
+    <div class="cover-line"></div>
+    <div class="stagger">
+      <div class="eyebrow">Sistema de contenido · Linda García · @lindag_trader</div>
+      <div class="headline">
+        ESTRATEGIA<br>
+        DE <span class="accent">CONTENIDO</span>
+      </div>
+      <div class="body-text">
+        Framework completo de posicionamiento, audiencias, topic clusters, hooks, canales, tono y calendario editorial para construir la marca más auténtica del trading en LATAM.
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top: 4px;">
+        <span class="pill pill-green">Posicionamiento</span>
+        <span class="pill">Audiencias JTBD</span>
+        <span class="pill">Topic Clusters</span>
+        <span class="pill">Hooks × 6</span>
+        <span class="pill">Canales</span>
+        <span class="pill">Tono y Voz</span>
+        <span class="pill">Calendario</span>
+      </div>
+    </div>
+    <div class="hint">← → para navegar</div>
+  </div>
+
+  <!-- ─── SLIDE 2 POSICIONAMIENTO ─── -->
+  <div class="slide" id="s1">
+    <div class="cover-glow"></div>
+    <div class="slide-content stagger">
+      <div class="eyebrow">01 · Posicionamiento</div>
+      <div class="headline-sm">POSICIONAMIENTO<br>DE <span class="accent">MARCA</span></div>
+
+      <div class="card-green w100" style="margin-bottom:16px; padding: 18px 24px;">
+        <div class="card-title">Propuesta de valor única</div>
+        <div style="font-size:16px; font-weight:400; color: var(--text); line-height:1.5;">
+          "Ayudo a las personas a construir una vida de libertad a través del trading, el crecimiento personal y el valor de seguir su propio camino."
+        </div>
+      </div>
+
+      <div class="g2 w100">
+        <div>
+          <div class="card" style="margin-bottom:12px;">
+            <div class="card-title">Qué problema resuelve</div>
+            <div class="card-body">La mayoría tiene trabajos que no disfrutan, sin tiempo ni ingresos propios. Linda prueba que el trading puede ser la herramienta para salir de esa trampa.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Categoría de mercado</div>
+            <div class="card-body"><strong>Creadora de estilo de vida + educadora financiera.</strong> Una categoría que define ella misma. Sin competencia directa.</div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:12px;">
+            <div class="card-title">Diferenciadores únicos</div>
+            <div class="card-body" style="line-height:1.9;">
+              <span class="pill-green pill" style="font-size:10px;">Trading XAUUSD real (+4 años)</span>
+              <span class="pill-green pill" style="font-size:10px;">Viajes sola por LATAM</span>
+              <span class="pill-green pill" style="font-size:10px;">Libertad geográfica real</span>
+              <span class="pill-green pill" style="font-size:10px;">Espiritualidad y medicina ancestral</span>
+              <span class="pill-green pill" style="font-size:10px;">Enseña desde el camino, no desde oficina</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Los 4 pilares</div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+                <span style="width:6px;height:6px;border-radius:50%;background:#4AE54A;flex-shrink:0;"></span> Trading consciente
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+                <span style="width:6px;height:6px;border-radius:50%;background:#378ADD;flex-shrink:0;"></span> Viajes y aventura
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+                <span style="width:6px;height:6px;border-radius:50%;background:#EF9F27;flex-shrink:0;"></span> Libertad financiera
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+                <span style="width:6px;height:6px;border-radius:50%;background:#7F77DD;flex-shrink:0;"></span> Crecimiento personal
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 3 AUDIENCIAS ─── -->
+  <div class="slide" id="s2">
+    <div class="slide-content stagger">
+      <div class="eyebrow">02 · Audiencias</div>
+      <div class="headline-sm">AUDIENCIAS &<br><span class="accent">JOBS TO BE DONE</span></div>
+
+      <div class="g3 w100">
+
+        <div class="card">
+          <div class="card-title" style="color:var(--green);">Perfil 1</div>
+          <div style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border);">El empleado que quiere escapar</div>
+          <div class="aud-table">
+            <div class="aud-row"><span class="aud-key">Situación</span><span class="aud-val">Trabajo estable, sueldo fijo. Siente que intercambia tiempo por dinero. Ve a otros viajando y se pregunta cómo.</span></div>
+            <div class="aud-row"><span class="aud-key">Problema</span><span class="aud-val">No sabe cómo generar ingresos alternativos. El trading le parece complejo.</span></div>
+            <div class="aud-row"><span class="aud-key">Miedo</span><span class="aud-val">Perder dinero. Que no sea para él/ella. Que sea otra promesa vacía.</span></div>
+            <div class="aud-row"><span class="aud-key">JTBD</span><span class="aud-val"><strong>F:</strong> Aprender a operar Oro. <strong>E:</strong> Sentirse capaz. <strong>S:</strong> Ser quien se atrevió.</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="color:#378ADD;">Perfil 2</div>
+          <div style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border);">La mujer que quiere independizarse</div>
+          <div class="aud-table">
+            <div class="aud-row"><span class="aud-key">Situación</span><span class="aud-val">22–32 años. Quiere viajar sola o ya lo hace. Conecta con el lifestyle de Linda.</span></div>
+            <div class="aud-row"><span class="aud-key">Problema</span><span class="aud-val">Sus ingresos no son portátiles. Necesita una fuente de dinero que la acompañe.</span></div>
+            <div class="aud-row"><span class="aud-key">Miedo</span><span class="aud-val">Que el trading sea solo para "hombres de finanzas". Que sea muy técnico.</span></div>
+            <div class="aud-row"><span class="aud-key">JTBD</span><span class="aud-val"><strong>F:</strong> Ingresos independientes. <strong>E:</strong> Sentirse libre. <strong>S:</strong> Mujer valiente y diferente.</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="color:#7F77DD;">Perfil 3</div>
+          <div style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border);">El trader que no logra consistencia</div>
+          <div class="aud-table">
+            <div class="aud-row"><span class="aud-key">Situación</span><span class="aud-val">Ya opera o aprende. Sabe teoría pero sus emociones sabotean sus operaciones.</span></div>
+            <div class="aud-row"><span class="aud-key">Problema</span><span class="aud-val">FOMO, revenge trading, sin disciplina. Lo técnico no es el problema.</span></div>
+            <div class="aud-row"><span class="aud-key">Miedo</span><span class="aud-val">Nunca volverse consistente. Quemar cuentas indefinidamente.</span></div>
+            <div class="aud-row"><span class="aud-key">JTBD</span><span class="aud-val"><strong>F:</strong> Sistema sostenible. <strong>E:</strong> Sentirse en paz. <strong>S:</strong> Trader serio y disciplinado.</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 4 CLUSTERS ─── -->
+  <div class="slide" id="s3">
+    <div class="slide-content stagger">
+      <div class="eyebrow">03 · Topic Clusters</div>
+      <div class="headline-sm"><span class="accent">4 CLUSTERS</span><br>× 4 DIMENSIONES</div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; width:100%;">
+
+        <div class="cluster-wrap">
+          <div class="cluster-head"><span class="cluster-dot" style="background:#4AE54A;"></span>Cluster 1 — Trading consciente</div>
+          <div class="cluster-grid">
+            <div class="cluster-cell"><div class="cluster-cell-label">Producto / Oferta</div>Comunidad señales XAUUSD · Mentoría · Trader Consciente · Bootcamp · Resultados reales</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Educativo / Editorial</div>Cómo leer SMC · Gestión de riesgo en Oro · Psicología del trader · Errores frecuentes</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Orgánico / Descubrimiento</div>Cómo operar Oro desde cero · Qué es SMC · XAUUSD hoy · Trading para principiantes LATAM</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Data / Prueba social</div>Journaling en vivo · % acierto real · Estadísticas de cuenta · Análisis semanal</div>
+          </div>
+        </div>
+
+        <div class="cluster-wrap">
+          <div class="cluster-head"><span class="cluster-dot" style="background:#378ADD;"></span>Cluster 2 — Viajes y vida libre</div>
+          <div class="cluster-grid">
+            <div class="cluster-cell"><div class="cluster-cell-label">Producto / Oferta</div>Cómo el trading financia sus viajes · Cuánto necesitas al mes · Freelance trader desde LATAM</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Educativo / Editorial</div>Viajar sola como mujer · Voluntariados transformadores · Vivir en moto por montañas · Lugares remotos donde operé</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Orgánico / Descubrimiento</div>Viajar sola Sudamérica · Cómo vivir viajando · Digital nomad LATAM · Trabajo remoto trading</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Data / Realidad</div>Cuánto gasto al mes viajando · Operé en X país y esto pasó · Resultados en condiciones de viaje</div>
+          </div>
+        </div>
+
+        <div class="cluster-wrap">
+          <div class="cluster-head"><span class="cluster-dot" style="background:#EF9F27;"></span>Cluster 3 — Libertad financiera</div>
+          <div class="cluster-grid">
+            <div class="cluster-cell"><div class="cluster-cell-label">Producto / Oferta</div>Comunidad de traders · Mentoría "diseña tu vida" · Cómo empezar con capital pequeño</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Educativo / Editorial</div>Por qué dejé mi trabajo · Qué significa ser libre financieramente · El precio real de la libertad</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Orgánico / Descubrimiento</div>Libertad financiera trading · Ingresos alternativos desde casa · Vivir del trading LATAM</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Data / Realidad</div>Cuánto se puede ganar realísticamente · Tiempos reales de progreso · Historias de alumnos</div>
+          </div>
+        </div>
+
+        <div class="cluster-wrap">
+          <div class="cluster-head"><span class="cluster-dot" style="background:#7F77DD;"></span>Cluster 4 — Crecimiento personal y espiritualidad</div>
+          <div class="cluster-grid">
+            <div class="cluster-cell"><div class="cluster-cell-label">Producto / Oferta</div>Trader Consciente (desarrollo emocional) · Sesiones de mentoría psicológica · Comunidad de apoyo</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Educativo / Editorial</div>Cómo la meditación cambió mi trading · Medicina ancestral y consciencia · El trading como espejo del ser</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Orgánico / Descubrimiento</div>Trading consciente · Mindfulness para traders · Disciplina mental · Hábitos para traders</div>
+            <div class="cluster-cell"><div class="cluster-cell-label">Data / Reflexión</div>Journaling emocional post-op · Antes/después de trabajar el ego · Ejercicios de autoconocimiento</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 5 HOOKS ─── -->
+  <div class="slide" id="s4">
+    <div class="slide-content stagger">
+      <div class="eyebrow">04 · Generador de Hooks</div>
+      <div class="headline-sm">HOOKS AUTÉNTICOS<br>PARA <span class="accent">LINDA</span></div>
+
+      <div class="g2 w100">
+
+        <div>
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:8px;">01 · Brecha de información</div>
+          <div class="hook-template">"Llevo 4 años operando Oro y nadie me había dicho esto sobre [concepto técnico]"</div>
+          <div class="hook-example">Llevo 4 años operando XAUUSD y esto que pasa los lunes a las 8am en Londres es lo que mueve el precio. Nadie lo enseña así.</div>
+
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin: 12px 0 8px;">02 · Perspectiva contraria</div>
+          <div class="hook-template">"Todos dicen [consejo popular de trading], pero lo que aprendí en 4 años dice lo contrario"</div>
+          <div class="hook-example">Todos dicen que necesitas horas frente a la pantalla para ser consistente. Yo opero 45 minutos al día desde una montaña y esta semana cerré en verde.</div>
+
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin: 12px 0 8px;">03 · Prueba de vida real</div>
+          <div class="hook-template">"Hoy operé desde [lugar extraordinario]. Esta fue mi semana."</div>
+          <div class="hook-example">Hoy operé el London session desde una cabaña en la Patagonia. P&L semanal: +2.3%. El contexto no excusa, el proceso se defiende solo.</div>
+        </div>
+
+        <div>
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:8px;">04 · Análisis de fracasos</div>
+          <div class="hook-template">"El error que casi me saca del trading y lo que aprendí para nunca repetirlo"</div>
+          <div class="hook-example">El error que casi me saca del trading: operar emocionalmente una semana entera después de una pérdida grande. Así lo trabajé.</div>
+
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin: 12px 0 8px;">05 · Psicología del trader</div>
+          <div class="hook-template">"Por qué [comportamiento común] sabotea tu trading aunque seas técnicamente bueno"</div>
+          <div class="hook-example">Por qué revisar el precio cada 10 minutos es la forma más rápida de arruinar una operación ganadora. Y cómo lo resolví con un hábito de 3 pasos.</div>
+
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin: 12px 0 8px;">06 · Disruptivo / espiritual</div>
+          <div class="hook-template">"Nadie en el trading habla de [tema espiritual/personal]. Yo sí. Y así cambia todo."</div>
+          <div class="hook-example">Nadie en el trading te dice que hay que trabajar el ego antes que el análisis. El mercado te muestra quién eres antes de mostrarte hacia dónde va.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 6 CANALES ─── -->
+  <div class="slide" id="s5">
+    <div class="slide-content stagger">
+      <div class="eyebrow">05 · Canales</div>
+      <div class="headline-sm">ECOSISTEMA<br>DE <span class="accent">CANALES</span></div>
+
+      <div class="g2 w100">
+        <div>
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Captación</div>
+          <div class="card" style="margin-bottom:10px;">
+            <div class="card-title">TikTok Live</div>
+            <div class="card-body">Motor de audiencia fría. Lives 3–5×/semana con fórmula fija de 35 min. CTA siempre al WhatsApp gratuito. Cronograma 6 semanas pre-lanzamiento.</div>
+          </div>
+          <div class="card" style="margin-bottom:10px;">
+            <div class="card-title">Instagram Orgánico</div>
+            <div class="card-body">5 pilares de contenido. Reels + carruseles + stories. Diferenciador visual: el contexto de viaje aparece al menos 2×/semana.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Meta Ads — Click to WhatsApp</div>
+            <div class="card-body">Audiencia fría segmentada por intereses en trading, inversión, libertad financiera. Entrada directa al funnel via WA.</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Embudo de 4 niveles</div>
+          <div class="funnel-item">
+            <span class="funnel-num">04</span>
+            <div>
+              <div class="funnel-name">WhatsApp gratuito</div>
+              <div class="funnel-desc">Top of funnel · Captación masiva · Cultura activa</div>
+            </div>
+            <span class="funnel-price">GRATIS</span>
+          </div>
+          <div class="funnel-item">
+            <span class="funnel-num">03</span>
+            <div>
+              <div class="funnel-name">Bootcamp La Mente del Trader</div>
+              <div class="funnel-desc">Primer compromiso · 3 días · Conversión de leads</div>
+            </div>
+            <span class="funnel-price">$97–147</span>
+          </div>
+          <div class="funnel-item">
+            <span class="funnel-num">02</span>
+            <div>
+              <div class="funnel-name">Skool — comunidad premium</div>
+              <div class="funnel-desc">Recurrente · Foros, análisis, eventos semanales</div>
+            </div>
+            <span class="funnel-price">$37–47/mes</span>
+          </div>
+          <div class="funnel-item" style="border-color:rgba(74,229,74,0.25);">
+            <span class="funnel-num" style="color:rgba(74,229,74,0.6);">01</span>
+            <div>
+              <div class="funnel-name">Trader Consciente</div>
+              <div class="funnel-desc">Programa flagship · 3 meses · Máx. 10 personas</div>
+            </div>
+            <span class="funnel-price">$880</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 7 TONO ─── -->
+  <div class="slide" id="s6">
+    <div class="slide-content stagger">
+      <div class="eyebrow">06 · Tono, Voz y Estilo</div>
+      <div class="headline-sm">PERSONALIDAD<br>DE <span class="accent">MARCA</span></div>
+
+      <div class="g2 w100">
+        <div>
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Personalidad</div>
+          <div style="margin-bottom:14px;">
+            <span class="tone-tag"><span class="tone-dot" style="background:#4AE54A;"></span>Aventurera</span>
+            <span class="tone-tag"><span class="tone-dot" style="background:#378ADD;"></span>Libre</span>
+            <span class="tone-tag"><span class="tone-dot" style="background:#EF9F27;"></span>Reflexiva</span>
+            <span class="tone-tag"><span class="tone-dot" style="background:#7F77DD;"></span>Espiritual</span>
+            <span class="tone-tag"><span class="tone-dot" style="background:#D85A30;"></span>Cercana</span>
+            <span class="tone-tag"><span class="tone-dot" style="background:var(--muted);"></span>Disruptiva</span>
+          </div>
+
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Tono por plataforma</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div class="card" style="padding:10px 14px;">
+              <div class="card-title" style="margin-bottom:4px;">Instagram feed</div>
+              <div class="card-body" style="font-size:11px;">Inspirador y reflexivo. Mezcla técnica con vida. Primera persona, desde la experiencia. Permite vulnerabilidad.</div>
+            </div>
+            <div class="card" style="padding:10px 14px;">
+              <div class="card-title" style="margin-bottom:4px;">TikTok</div>
+              <div class="card-body" style="font-size:11px;">Hook en los primeros 2 segundos. Alta energía al inicio, profundidad al final. Contraste lifestyle/trading.</div>
+            </div>
+            <div class="card" style="padding:10px 14px;">
+              <div class="card-title" style="margin-bottom:4px;">WhatsApp / Skool</div>
+              <div class="card-body" style="font-size:11px;">Mentor cercano. Tono cálido, usa "nosotros". Reconoce errores propios. Alta confianza y seguimiento.</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Vocabulario de marca</div>
+
+          <div style="font-size:10px; color:var(--subtle); margin-bottom:6px; font-weight:500;">SÍ la representa</div>
+          <div style="margin-bottom:14px;">
+            <span class="pill pill-green" style="font-size:10px;">libertad</span>
+            <span class="pill pill-green" style="font-size:10px;">proceso</span>
+            <span class="pill pill-green" style="font-size:10px;">consciencia</span>
+            <span class="pill pill-green" style="font-size:10px;">disciplina</span>
+            <span class="pill pill-green" style="font-size:10px;">expansión</span>
+            <span class="pill pill-green" style="font-size:10px;">consistencia</span>
+            <span class="pill pill-green" style="font-size:10px;">atreverse</span>
+            <span class="pill pill-green" style="font-size:10px;">construir</span>
+            <span class="pill pill-green" style="font-size:10px;">camino</span>
+            <span class="pill pill-green" style="font-size:10px;">herramienta</span>
+            <span class="pill pill-green" style="font-size:10px;">diseñar mi vida</span>
+          </div>
+
+          <div style="font-size:10px; color:var(--subtle); margin-bottom:6px; font-weight:500;">NO encajan con su marca</div>
+          <div style="margin-bottom:20px;">
+            <span class="pill" style="font-size:10px; border-color:rgba(216,90,48,0.3); color:rgba(216,90,48,0.7);">hazte rico rápido</span>
+            <span class="pill" style="font-size:10px; border-color:rgba(216,90,48,0.3); color:rgba(216,90,48,0.7);">señales infalibles</span>
+            <span class="pill" style="font-size:10px; border-color:rgba(216,90,48,0.3); color:rgba(216,90,48,0.7);">100% de acierto</span>
+            <span class="pill" style="font-size:10px; border-color:rgba(216,90,48,0.3); color:rgba(216,90,48,0.7);">fórmula secreta</span>
+            <span class="pill" style="font-size:10px; border-color:rgba(216,90,48,0.3); color:rgba(216,90,48,0.7);">sin esfuerzo</span>
+          </div>
+
+          <div class="card-green" style="padding:14px 16px;">
+            <div class="card-title">Regla de oro de comunicación</div>
+            <div class="card-body" style="font-size:12px;">El story vende, no el producto. Máximo 1 contenido de venta directa por semana. El resto construye autoridad y confianza.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 8 CALENDARIO ─── -->
+  <div class="slide" id="s7">
+    <div class="slide-wide stagger">
+      <div class="eyebrow">07 · Content Calendar</div>
+      <div class="headline-sm">CALENDARIO<br><span class="accent">SEMANAL</span></div>
+
+      <div class="g2 w100" style="gap:20px;">
+        <div>
+          <div class="cal-head">
+            <span>Día</span><span>Plataforma</span><span>Tema · Cluster</span><span>Formato</span>
+          </div>
+          <div class="cal-row">
+            <span class="cal-day">Lunes</span>
+            <span class="cal-plat">Instagram</span>
+            <span class="cal-tema">Análisis semanal XAUUSD · Trading</span>
+            <span class="cal-format">Carrusel</span>
+          </div>
+          <div class="cal-row">
+            <span class="cal-day">Martes</span>
+            <span class="cal-plat">TikTok</span>
+            <span class="cal-tema">Hook lifestyle + trading · Viajes</span>
+            <span class="cal-format">Reel corto</span>
+          </div>
+          <div class="cal-row">
+            <span class="cal-day">Miércoles</span>
+            <span class="cal-plat">Instagram</span>
+            <span class="cal-tema">Reflexión personal · Crecimiento</span>
+            <span class="cal-format">Post texto</span>
+          </div>
+          <div class="cal-row">
+            <span class="cal-day">Jueves</span>
+            <span class="cal-plat">TikTok</span>
+            <span class="cal-tema">Educación trading / desmitificar · Trading</span>
+            <span class="cal-format">Reel educativo</span>
+          </div>
+          <div class="cal-row">
+            <span class="cal-day">Viernes</span>
+            <span class="cal-plat">Instagram</span>
+            <span class="cal-tema">Recap semanal + journaling · Data</span>
+            <span class="cal-format">Stories</span>
+          </div>
+          <div class="cal-row">
+            <span class="cal-day">Sábado</span>
+            <span class="cal-plat">TikTok</span>
+            <span class="cal-tema">Contenido de vida libre · Libertad</span>
+            <span class="cal-format">Lifestyle vlog</span>
+          </div>
+          <div class="cal-row" style="border-radius:0 0 3px 3px;">
+            <span class="cal-day">Domingo</span>
+            <span class="cal-plat">Instagram</span>
+            <span class="cal-tema">Contenido espiritual / disruptivo · Personal</span>
+            <span class="cal-format">Reel reflexivo</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Reglas operativas</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; gap:10px; align-items:flex-start; font-size:12px; color:var(--muted); line-height:1.5;">
+              <span style="color:var(--green); flex-shrink:0; margin-top:2px;">→</span>
+              Cada semana debe tocar mínimo <strong style="color:var(--text);">3 de los 4 clusters</strong> para mantener coherencia de marca.
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start; font-size:12px; color:var(--muted); line-height:1.5;">
+              <span style="color:var(--green); flex-shrink:0; margin-top:2px;">→</span>
+              Máximo <strong style="color:var(--text);">1 contenido de venta directa</strong> por semana. El resto construye autoridad.
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start; font-size:12px; color:var(--muted); line-height:1.5;">
+              <span style="color:var(--green); flex-shrink:0; margin-top:2px;">→</span>
+              El contexto de <strong style="color:var(--text);">viaje aparece 2× mínimo</strong> por semana. Es el diferenciador visual más poderoso.
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start; font-size:12px; color:var(--muted); line-height:1.5;">
+              <span style="color:var(--green); flex-shrink:0; margin-top:2px;">→</span>
+              En pre-lanzamiento, los TikTok Lives escalan a <strong style="color:var(--text);">3–4×/semana</strong> y se vuelven el canal primario de conversión.
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start; font-size:12px; color:var(--muted); line-height:1.5;">
+              <span style="color:var(--green); flex-shrink:0; margin-top:2px;">→</span>
+              <strong style="color:var(--text);">Stories diarias</strong> en Instagram: detrás de cámaras del viaje + trading. Se capturan, no se producen.
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start; font-size:12px; color:var(--muted); line-height:1.5;">
+              <span style="color:var(--green); flex-shrink:0; margin-top:2px;">→</span>
+              Cada pieza de contenido debe pasar el test: <strong style="color:var(--text);">¿Genera deseo de libertad o prueba que es posible?</strong> Si no, se reescribe.
+            </div>
+          </div>
+
+          <div class="divider" style="margin-top:20px;"></div>
+
+          <div class="card-green" style="padding:14px 16px; margin-top:4px;">
+            <div class="card-title">Próximo paso</div>
+            <div class="card-body" style="font-size:12px;">Cronograma de <strong>6 semanas de pre-lanzamiento</strong> — semana a semana, canal a canal, con temas y CTAs específicos para el Bootcamp La Mente del Trader.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── NAV ─── -->
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">&#8592;</button>
+  <span class="nav-counter" id="navCounter">01 / 08</span>
+  <button class="nav-btn" id="nextBtn" onclick="navigate(1)">&#8594;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  function navigate(dir) {
+    const next = current + dir;
+    if (next < 0 || next >= total) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    setTimeout(() => slides[current].classList.remove('exit'), 500);
+    current = next;
+    slides[current].classList.add('active');
+    updateUI();
+  }
+
+  function updateUI() {
+    const label = String(current + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+    document.getElementById('navCounter').textContent = label;
+    document.getElementById('slideIndex').textContent = label;
+    document.getElementById('progress').style.width = ((current + 1) / total * 100) + '%';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
